@@ -14,7 +14,7 @@
     "digital"
   ],
   "created": "2026-04-19T06:12:11Z",
-  "updated": "2026-04-19T06:12:11Z",
+  "updated": "2026-12-06T22:09:23Z",
   "source": {
     "type": "git",
     "url": "https://github.com/lowRISC/opentitan",
@@ -54,7 +54,7 @@
       "direction": "slave",
       "protocol": "TL-UL",
       "port": "tl_i",
-      "width": 32,
+      "width": 109,
       "description": "TL-UL host-to-device bus interface"
     },
     {
@@ -62,31 +62,15 @@
       "direction": "master",
       "protocol": "TL-UL",
       "port": "tl_o",
-      "width": 32,
+      "width": 66,
       "description": "TL-UL device-to-host bus interface"
-    },
-    {
-      "type": "data",
-      "direction": "output",
-      "protocol": "custom",
-      "port": "reg2hw",
-      "width": 32,
-      "description": "Register-to-hardware data output"
-    },
-    {
-      "type": "data",
-      "direction": "input",
-      "protocol": "custom",
-      "port": "hw2reg",
-      "width": 32,
-      "description": "Hardware-to-register data input"
     },
     {
       "type": "data",
       "direction": "input",
       "protocol": "custom",
       "port": "racl_policies_i",
-      "width": 32,
+      "width": 4,
       "description": "RACL policy vector input"
     },
     {
@@ -94,16 +78,223 @@
       "direction": "output",
       "protocol": "custom",
       "port": "racl_error_o",
-      "width": 32,
+      "width": 37,
       "description": "RACL error log output"
     },
     {
       "type": "interrupt",
       "direction": "output",
-      "protocol": "custom",
-      "port": "intg_err_o",
+      "protocol": "level",
+      "port": "intr_fmt_threshold_o",
       "width": 1,
-      "description": "Integrity error output signal"
+      "description": "host mode interrupt: asserted whilst the FMT FIFO level is below the low threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_threshold_o",
+      "width": 1,
+      "description": "host mode interrupt: asserted whilst the RX FIFO level is above the high threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_acq_threshold_o",
+      "width": 1,
+      "description": "target mode interrupt: asserted whilst the ACQ FIFO level is above the high threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_rx_overflow_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the RX FIFO has overflowed. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_controller_halt_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the controller FSM is halted, such as on an unexpected NACK or lost arbitration. Check !!CONTROLLER_EVENTS for the reason. The interrupt will be released when the bits in !!CONTROLLER_EVENTS are cleared. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_scl_interference_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the SCL line drops early (not supported without clock synchronization). (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_sda_interference_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the SDA line goes low when host is trying to assert high (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_stretch_timeout_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if target stretches the clock beyond the allowed timeout period (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_sda_unstable_o",
+      "width": 1,
+      "description": "host mode interrupt: raised if the target does not assert a constant value of SDA during transmission. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_cmd_complete_o",
+      "width": 1,
+      "description": "host and target mode interrupt. In host mode, raised if the host issues a repeated START or terminates the transaction by issuing STOP. In target mode, raised if the external host issues a STOP or repeated START. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_tx_stretch_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if the target is stretching clocks for a read command. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_tx_threshold_o",
+      "width": 1,
+      "description": "target mode interrupt: asserted whilst the TX FIFO level is below the low threshold. This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_acq_stretch_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if the target is stretching clocks due to full ACQ FIFO or zero count in !!TARGET_ACK_CTRL.NBYTES (if enabled). This is a level status interrupt. (status interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_unexp_stop_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if STOP is received without a preceding NACK during an external host read. (event interrupt)"
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "protocol": "level",
+      "port": "intr_host_timeout_o",
+      "width": 1,
+      "description": "target mode interrupt: raised if the host stops sending the clock during an ongoing transaction. (event interrupt)"
+    },
+    {
+      "name": "alerts",
+      "type": "alert",
+      "protocol": "prim_alert",
+      "description": "Alert senders: fatal_fault",
+      "signals": [
+        {
+          "name": "alert_rx_i",
+          "direction": "input",
+          "width": 4
+        },
+        {
+          "name": "alert_tx_o",
+          "direction": "output",
+          "width": 2
+        }
+      ]
+    },
+    {
+      "name": "sda",
+      "type": "io",
+      "direction": "inout",
+      "description": "Serial input data bit",
+      "signals": [
+        {
+          "name": "cio_sda_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "cio_sda_o",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "cio_sda_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "scl",
+      "type": "io",
+      "direction": "inout",
+      "description": "Serial input clock bit",
+      "signals": [
+        {
+          "name": "cio_scl_i",
+          "direction": "input",
+          "width": 1
+        },
+        {
+          "name": "cio_scl_o",
+          "direction": "output",
+          "width": 1
+        },
+        {
+          "name": "cio_scl_en_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "ram_cfg",
+      "type": "signal",
+      "protocol": "prim_ram_1p_pkg::ram_1p_cfg",
+      "description": "req_rsp rsp",
+      "signals": [
+        {
+          "name": "ram_cfg_i",
+          "direction": "input",
+          "width": 13
+        },
+        {
+          "name": "ram_cfg_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "name": "lsio_trigger",
+      "type": "signal",
+      "protocol": "logic",
+      "description": "Self-clearing status trigger for the DMA. Set when RX TX FIFO is past their configured watermark matching watermark interrupt behaviour.",
+      "signals": [
+        {
+          "name": "lsio_trigger_o",
+          "direction": "output",
+          "width": 1
+        }
+      ]
     }
   ],
   "parameters": [
@@ -153,39 +344,31 @@
   },
   "dependencies": [
     {
-      "name": "tlul_pkg",
-      "type": "library",
-      "description": "TileLink Uncached Lightweight (TL-UL) protocol package"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "lowrisc:prim:ram_1p_adv"
     },
     {
-      "name": "i2c_pkg",
-      "type": "library",
-      "description": "I2C package containing data structures and parameters"
+      "name": "opentitan-prim",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "i2c_reg_pkg",
-      "type": "library",
-      "description": "I2C register package auto-generated by reggen"
+      "name": "opentitan-tlul",
+      "type": "ip",
+      "fileset": "rtl"
     },
     {
-      "name": "prim_assert",
-      "type": "library",
-      "description": "Primitive assertions for design verification"
+      "name": "lowrisc:prim:ram_1p_pkg",
+      "type": "virtual"
     },
     {
-      "name": "prim_reg_we_check",
-      "type": "library",
-      "description": "Primitive module for write enable checks"
+      "name": "lowrisc:virtual_constants:top_pkg",
+      "type": "virtual"
     },
     {
-      "name": "tlul_adapter_reg",
-      "type": "core",
-      "description": "TL-UL to register interface adapter"
-    },
-    {
-      "name": "tlul_rsp_intg_gen",
-      "type": "core",
-      "description": "TL-UL response integrity generator"
+      "name": "lowrisc:virtual_constants:top_racl_pkg",
+      "type": "virtual"
     }
   ],
   "test": {
@@ -1589,5 +1772,37 @@
         }
       ]
     }
-  ]
+  ],
+  "filesets": {
+    "rtl": {
+      "type": "rtl",
+      "files": [
+        "rtl/i2c_reg_pkg.sv",
+        "rtl/i2c_reg_top.sv",
+        "rtl/i2c_fifo_sync_sram_adapter.sv",
+        "rtl/i2c_fifos.sv",
+        "rtl/i2c_core.sv",
+        "rtl/i2c_bus_monitor.sv",
+        "rtl/i2c_controller_fsm.sv",
+        "rtl/i2c_target_fsm.sv",
+        "rtl/i2c.sv"
+      ],
+      "depends": [
+        "lowrisc:virtual_constants:top_pkg",
+        "opentitan-prim",
+        "lowrisc:prim:ram_1p_pkg",
+        "lowrisc:prim:ram_1p_adv",
+        "opentitan-tlul",
+        "lowrisc:ip:i2c_pkg",
+        "lowrisc:virtual_constants:top_racl_pkg"
+      ]
+    },
+    "lowrisc:ip:i2c_pkg": {
+      "type": "rtl",
+      "files": [
+        "rtl/i2c_pkg.sv"
+      ]
+    }
+  },
+  "top_module": "i2c"
 }
